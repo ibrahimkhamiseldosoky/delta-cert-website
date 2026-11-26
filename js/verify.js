@@ -7,6 +7,15 @@
 (() => {
     "use strict";
 
+    /* Asset URLs are written relative to the site root so they keep working
+       when the site is hosted from a sub-path, as GitHub Pages project sites
+       are (https://user.github.io/repo-name/). */
+    const scriptUrl = document.currentScript
+        ? document.currentScript.src
+        : window.location.href;
+    const SITE_ROOT = new URL("../", scriptUrl);
+    const siteUrl = (path) => new URL(String(path).replace(/^\/+/, ""), SITE_ROOT).href;
+
     const form = document.querySelector("[data-verify-form]");
     if (!form) return;
 
@@ -73,8 +82,8 @@
     let pdfjsModule = null;
     const loadPdfJs = () => {
         if (!pdfjsModule) {
-            pdfjsModule = import("/js/vendor/pdfjs/pdf.min.js").then((pdfjs) => {
-                pdfjs.GlobalWorkerOptions.workerSrc = "/js/vendor/pdfjs/pdf.worker.min.js";
+            pdfjsModule = import(siteUrl("js/vendor/pdfjs/pdf.min.js")).then((pdfjs) => {
+                pdfjs.GlobalWorkerOptions.workerSrc = siteUrl("js/vendor/pdfjs/pdf.worker.min.js");
                 return pdfjs;
             });
         }
@@ -91,7 +100,7 @@
         const render = async (attempt = 1) => {
             try {
                 const pdfjs = await loadPdfJs();
-                const pdf = await pdfjs.getDocument(record.pdf).promise;
+                const pdf = await pdfjs.getDocument(siteUrl(record.pdf)).promise;
                 const width = pages.clientWidth > 60 ? pages.clientWidth : 640;
                 const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -233,11 +242,11 @@
 
         const viewerActions = element("div", "pdf-viewer__actions");
         const openLink = element("a", "btn btn--secondary btn--small", "Open PDF");
-        openLink.href = record.pdf;
+        openLink.href = siteUrl(record.pdf);
         openLink.target = "_blank";
         openLink.rel = "noopener";
         const downloadLink = element("a", "btn btn--primary btn--small", "Download PDF");
-        downloadLink.href = record.pdf;
+        downloadLink.href = siteUrl(record.pdf);
         downloadLink.setAttribute("download", `${record.number}.pdf`);
         viewerActions.appendChild(openLink);
         viewerActions.appendChild(downloadLink);
