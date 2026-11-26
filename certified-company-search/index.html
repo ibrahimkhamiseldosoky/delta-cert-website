@@ -1,304 +1,280 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Verify company certificates and reports issued by Delta Cert. Search our database of certified companies." />
-    <title>Verify Company Certificate - Delta Cert</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .page-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
-            color: var(--white);
-            padding: 100px 0 60px;
-            text-align: center;
-        }
+    <title>Certificate Verification | Delta Cert</title>
+    <meta name="description" content="Enter the certificate number printed on your Delta Cert certificate to view its record and the certificate PDF.">
+    <link rel="canonical" href="https://deltacert.com/certified-company-search/">
+    <meta name="robots" content="noindex, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Delta Cert">
+    <meta property="og:title" content="Certificate Verification | Delta Cert">
+    <meta property="og:description" content="Enter the certificate number printed on your Delta Cert certificate to view its record and the certificate PDF.">
+    <meta property="og:url" content="https://deltacert.com/certified-company-search/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Certificate Verification | Delta Cert">
+    <meta name="twitter:description" content="Enter the certificate number printed on your Delta Cert certificate to view its record and the certificate PDF.">
+    <link rel="icon" href="/logo-320.png" type="image/png">
+    <link rel="stylesheet" href="/css/style.css">
 
-        .page-title {
-            font-family: var(--font-primary);
-            font-size: 42px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .verification-section {
-            padding: 80px 0;
-        }
-
-        .verification-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .verification-form {
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 40px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 12px 20px;
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-        }
-
-        .form-select {
-            width: 100%;
-            padding: 12px 20px;
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            font-size: 16px;
-            background: var(--white);
-            cursor: pointer;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
-            background: var(--primary-color);
-            color: var(--white);
-            border: none;
-            border-radius: 5px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .submit-btn:hover {
-            background: var(--primary-dark);
-        }
-
-        .info-box {
-            background: var(--bg-light);
-            border-left: 4px solid var(--primary-color);
-            padding: 20px;
-            margin-bottom: 30px;
-            border-radius: 5px;
-        }
-
-        .info-box h3 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 20px;
-        }
-
-        .result-box {
-            display: none;
-            margin-top: 30px;
-            padding: 30px;
-            background: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-        }
-
-        .result-box.show {
-            display: block;
-        }
-
-        .result-success {
-            border-left: 4px solid #28a745;
-        }
-
-        .result-error {
-            border-left: 4px solid #dc3545;
-        }
-    </style>
 </head>
-
 <body>
-    <div id="page" class="site">
-        <!-- Header -->
-        <header id="ct-masthead">
-            <div id="ct-header-wrap" class="ct-header-layout fixed-height is-sticky">
-                <div id="ct-header-top" class="ct-header-top">
-                    <div class="container">
-                        <div class="row">
-                            <div class="ct-header-welcome">LEADERS IN ISO CERTIFICATION</div>
-                            <div class="ct-header-social">
-                                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            </div>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-                        </div>
-                    </div>
-                </div>
-                <div id="ct-header-middle">
-                    <div class="container">
-                        <div class="row">
-                            <div class="ct-header-branding">
-                                <a class="logo" href="../" title="Delta Cert">
-                                    <h1 class="logo-text">DELTA CERT</h1>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="ct-header" class="ct-header-main">
-                    <div class="container">
-                        <div class="row">
-                            <nav class="ct-main-navigation">
-                                <button class="mobile-menu-toggle"><span></span><span></span><span></span></button>
-                                <ul id="menu-main-menu" class="ct-main-menu">
-                                    <li class="menu-item"><a href="../">Home</a></li>
-                                    <li class="menu-item"><a href="../iso-standards/">Standards</a></li>
-                                    <li class="menu-item"><a href="../courses/">Training</a></li>
-                                    <li class="menu-item"><a href="../personal-certifications/">Personal Certifications</a></li>
-                                    <li class="menu-item"><a href="../about/">About</a></li>
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-                </div>
+<header class="site-header">
+    <div class="utility-bar">
+        <div class="container utility-bar__inner">
+            <p class="utility-bar__label">Certification enquiries</p>
+            <div class="utility-bar__links">
+                <a href="tel:+201000000001"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 3.5h3l1.4 3.6-2 1.4a12 12 0 0 0 6.6 6.6l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 2.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>+20 100 000 0001</span></a>
+                <a href="mailto:info@example.com"><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5 7 5.5L17 5"/></svg><span>info@example.com</span></a>
             </div>
-        </header>
+        </div>
+    </div>
+    <div class="header-main">
+        <div class="container header-main__inner">
+            <a class="brand" href="/" aria-label="Delta Cert home">
+                <img class="brand__logo" src="/logo-320.png" width="320" height="306" alt="Delta Cert">
+            </a>
+            <nav class="primary-nav" aria-label="Primary">
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item nav-item--has-mega">
+                        <button class="nav-link nav-toggle" type="button" aria-expanded="false" aria-controls="standards-menu">
+                            Standards
+                            <svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4"/></svg>
+                        </button>
+                        <div class="mega-menu" id="standards-menu" aria-hidden="true">
+                            <div class="mega-menu__grid">
+        <div class="mega-group">
+            <p class="mega-group__title">Quality &amp; operations</p>
+            <ul class="mega-list">
+                <li><a href="/iso-standards/iso-9001/">DCS 9001 — Quality</a></li><li><a href="/iso-standards/iso-13485/">DCS 13485 — Medical devices</a></li><li><a href="/iso-standards/iso-20000/">DCS 20000-1 — IT services</a></li><li><a href="/iso-standards/iso-21001/">DCS 21001 — Education</a></li><li><a href="/iso-standards/iso-41001/">DCS 41001 — Facilities</a></li><li><a href="/iso-standards/iso-22483/">DCS 22483 — Tourism</a></li>
+            </ul>
+        </div>
 
-        <!-- Page Header -->
-        <div class="page-header">
-            <div class="container">
-                <h1 class="page-title">Verify Company Certificate</h1>
-                <div class="breadcrumb">
-                    <a href="../">Home</a> / Verify Certificate
+        <div class="mega-group">
+            <p class="mega-group__title">Environment, energy &amp; continuity</p>
+            <ul class="mega-list">
+                <li><a href="/iso-standards/iso-14001/">DCS 14001 — Environment</a></li><li><a href="/iso-standards/iso-45001/">DCS 45001 — Health &amp; safety</a></li><li><a href="/iso-standards/iso-50001/">DCS 50001 — Energy</a></li><li><a href="/iso-standards/iso-22301/">DCS 22301 — Continuity</a></li>
+            </ul>
+        </div>
+
+        <div class="mega-group">
+            <p class="mega-group__title">Security &amp; integrity</p>
+            <ul class="mega-list">
+                <li><a href="/iso-standards/iso-27001/">DCS 27001 — Information security</a></li><li><a href="/iso-standards/iso-22000/">DCS 22000 — Food safety</a></li><li><a href="/iso-standards/iso-37001/">DCS 37001 — Anti-bribery</a></li><li><a href="/iso-standards/iso-18788/">DCS 18788 — Private security</a></li><li><a href="/iso-standards/iso-28001/">DCS 28001 — Supply chain security</a></li>
+            </ul>
+        </div>
+
+        <div class="mega-group">
+            <p class="mega-group__title">Specialist &amp; guidance</p>
+            <ul class="mega-list">
+                <li><a href="/iso-standards/gmp/">GMP — Manufacturing</a></li><li><a href="/iso-standards/haccp/">HACCP — Food safety</a></li><li><a href="/iso-standards/halal/">Halal — Certification</a></li><li><a href="/iso-standards/iso-10002/">DCS 10002 — Complaints</a></li><li><a href="/iso-standards/iso-31000/">DCS 31000 — Risk</a></li>
+            </ul>
+        </div>
+    </div>
+                            <div class="mega-menu__footer">
+                                <p>Not every document is certifiable. We explain the difference before work begins.</p>
+                                <a class="link-arrow" href="/iso-standards/">View all standards</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/courses/">Training</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about/">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn btn--primary btn--small header-cta" href="/certified-company-search/" aria-current="page">Verify a certificate</a>
+                <button class="menu-button" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+                    <span class="menu-button__lines" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="menu-backdrop" hidden></div>
+<aside class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-nav__head">
+        <a class="mobile-nav__brand" href="/" aria-label="Delta Cert home">
+            <img src="/logo-320.png" width="320" height="306" alt="Delta Cert">
+        </a>
+        <button class="mobile-nav__close" type="button" aria-label="Close menu" data-menu-close>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 4 12 12M16 4 4 16"/></svg>
+        </button>
+    </div>
+    <div class="mobile-nav__body">
+        <nav aria-label="Mobile primary">
+            <ul class="mobile-list">
+                <li><a class="mobile-link" href="/">Home</a></li>
+                <li>
+                    <details class="mobile-group">
+                        <summary>Standards</summary>
+                        <ul class="mobile-sublist">
+                            <li><a href="/iso-standards/">All standards and schemes</a></li>
+                            <li><a href="/iso-standards/iso-9001/">DCS 9001 — Quality</a></li><li><a href="/iso-standards/iso-14001/">DCS 14001 — Environment</a></li><li><a href="/iso-standards/iso-45001/">DCS 45001 — Health &amp; safety</a></li><li><a href="/iso-standards/iso-27001/">DCS 27001 — Information security</a></li><li><a href="/iso-standards/iso-22000/">DCS 22000 — Food safety</a></li><li><a href="/iso-standards/iso-50001/">DCS 50001 — Energy</a></li><li><a href="/iso-standards/iso-13485/">DCS 13485 — Medical devices</a></li><li><a href="/iso-standards/iso-20000/">DCS 20000-1 — IT services</a></li><li><a href="/iso-standards/iso-22301/">DCS 22301 — Continuity</a></li><li><a href="/iso-standards/iso-37001/">DCS 37001 — Anti-bribery</a></li><li><a href="/iso-standards/iso-18788/">DCS 18788 — Private security</a></li><li><a href="/iso-standards/iso-21001/">DCS 21001 — Education</a></li><li><a href="/iso-standards/iso-28001/">DCS 28001 — Supply chain security</a></li><li><a href="/iso-standards/iso-41001/">DCS 41001 — Facilities</a></li><li><a href="/iso-standards/iso-22483/">DCS 22483 — Tourism</a></li><li><a href="/iso-standards/gmp/">GMP — Manufacturing</a></li><li><a href="/iso-standards/haccp/">HACCP — Food safety</a></li><li><a href="/iso-standards/halal/">Halal — Certification</a></li><li><a href="/iso-standards/iso-10002/">DCS 10002 — Complaints</a></li><li><a href="/iso-standards/iso-31000/">DCS 31000 — Risk</a></li>
+                        </ul>
+                    </details>
+                </li>
+                <li><a class="mobile-link" href="/courses/">Training</a></li>
+                <li><a class="mobile-link" href="/about/">About</a></li>
+                <li><a class="mobile-link" href="/contact/">Contact</a></li>
+                <li><a class="mobile-link" href="/faq/">FAQ</a></li>
+            </ul>
+        </nav>
+        <a class="btn btn--primary mobile-nav__cta" href="/certified-company-search/">Verify a certificate</a>
+        <div class="mobile-contact">
+            <p><strong>Certification enquiries</strong></p>
+            <p><a href="tel:+201000000001">+20 100 000 0001</a></p>
+            <p><a href="tel:+201000000002">+20 100 000 0002</a></p>
+            <p><a href="mailto:info@example.com">info@example.com</a></p>
+        </div>
+    </div>
+</aside>
+    <main id="main">
+
+
+<section class="page-hero">
+    <div class="container">
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+        <li><a href="/">Home</a></li><li aria-current="page">Verify a certificate</li>
+    </ol>
+</nav>
+        <p class="kicker">Certificate verification</p>
+        <h1>Verify a certificate.</h1>
+        <p class="page-hero__lead">Enter the certificate number printed on your Delta Cert certificate to view its record and the certificate PDF.</p>
+
+    </div>
+</section>
+<section class="page-content">
+    <div class="container content-layout">
+        <div>
+            <div class="verify-card">
+                <h2>Check a certificate</h2>
+                <p class="verify-card__intro">Enter the number exactly as it appears on the certificate. The record and the certificate PDF will appear below.</p>
+
+                <form class="verify-form" data-verify-form novalidate>
+                    <div class="verify-form__row">
+                        <div class="field">
+                            <label for="certificate-number">Certificate number</label>
+                            <input type="text" id="certificate-number" name="certificate-number" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 12345678" maxlength="12" aria-describedby="certificate-number-hint certificate-number-error">
+                            <p class="field__error" id="certificate-number-error" role="alert"></p>
+                            <p class="field__hint" id="certificate-number-hint">Digits only, for example 12345678.</p>
+                        </div>
+                        <button class="btn btn--primary" type="submit">Verify certificate</button>
+                    </div>
+                </form>
+
+                <noscript>
+                    <div class="notice notice--warning">
+                        <p><strong>JavaScript is required.</strong> To check a certificate without JavaScript, email <a href="mailto:info@example.com?subject=Certificate%20verification%20request">info@example.com</a> with the certificate number and organization name.</p>
+                    </div>
+                </noscript>
+
+                <div class="verify-output" data-verify-output aria-live="polite"></div>
+            </div>
+
+            <div class="prose mt-7">
+                <h2>What the result shows</h2>
+                <p>The result displays the record held in this register for the number entered, together with the certificate PDF itself. The same file can be opened in a new tab or downloaded. A certificate can be shown as valid, expired or suspended. Always check the status and expiry date before relying on a certificate.</p>
+                <p>If a number is not recognised, confirm it against the printed certificate and try again. You can also email <a href="mailto:info@example.com?subject=Certificate%20verification%20request">info@example.com</a> for a manual check.</p>
+                <div class="notice notice--warning">
+                    <p><strong>For tenders and regulators.</strong> Ask for verification in writing so that the response can be kept with your records. Do not treat an email from an unofficial address as confirmation.</p>
                 </div>
             </div>
         </div>
-
-        <!-- Verification Section -->
-        <section class="verification-section">
-            <div class="container">
-                <div class="verification-container">
-                    <div class="info-box">
-                        <h3><i class="fas fa-info-circle"></i> Certificate Verification</h3>
-                        <p>Enter the certificate number or company name to verify the authenticity of a Delta Cert certificate. This service allows you to confirm that a certificate is valid and has been issued by Delta Cert.</p>
-                    </div>
-
-                    <form class="verification-form" id="verificationForm">
-                        <div class="form-group">
-                            <label class="form-label" for="certificateNumber">Certificate Number</label>
-                            <input type="text" id="certificateNumber" class="form-input" placeholder="Enter certificate number" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="companyName">Company Name (Optional)</label>
-                            <input type="text" id="companyName" class="form-input" placeholder="Enter company name">
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="standard">ISO Standard (Optional)</label>
-                            <select id="standard" class="form-select">
-                                <option value="">Select Standard</option>
-                                <option value="iso9001">ISO 1234</option>
-                                <option value="iso14001">ISO 1234</option>
-                                <option value="iso45001">ISO 1234</option>
-                                <option value="iso27001">ISO 1234</option>
-                                <option value="iso22000">ISO 1234</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="submit-btn">
-                            <i class="fas fa-search"></i> Verify Certificate
-                        </button>
-                    </form>
-
-                    <div class="result-box" id="resultBox">
-                        <div id="resultContent"></div>
-                    </div>
-                </div>
+        <aside class="sidebar" aria-label="Verification help">
+            <div class="sidebar-card">
+                <h2>How to verify</h2>
+                <ol class="verify-steps">
+                    <li>Find the certificate number printed on the certificate.</li>
+                    <li>Enter the number and select <strong>Verify certificate</strong>.</li>
+                    <li>Check the record against the certificate PDF, and open the file in a new tab if you need it.</li>
+                </ol>
+                <p class="demo-note">Results on this page come from a demonstration register.</p>
             </div>
-        </section>
-
-        <!-- Footer -->
-        <footer id="footer" class="site-footer">
-            <div class="footer-top">
-                <div class="container">
-                    <div class="footer-grid">
-                        <div class="footer-widget">
-                            <h3 class="widget-title">About Delta Cert</h3>
-                            <p>Delta Cert is a leading certification body providing internationally accredited certification services.</p>
-                        </div>
-                        <div class="footer-widget">
-                            <h3 class="widget-title">Quick Links</h3>
-                            <ul class="footer-menu">
-                                <li><a href="../about/">About Us</a></li>
-                                <li><a href="../courses/">Training Courses</a></li>
-                                <li><a href="../faq/">FAQ</a></li>
-                            </ul>
-                        </div>
-                        <div class="footer-widget">
-                            <h3 class="widget-title">Contact Us</h3>
-                            <ul class="footer-contact">
-                                <li><i class="fas fa-phone"></i> +1 234 567 1234</li>
-                                <li><i class="fas fa-envelope"></i> placeholder@placeholder.com</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+            <div class="sidebar-card">
+                <span class="demo-badge">Demo data</span>
+                <h2>Sample certificates</h2>
+                <p>Select a sample number to try the verifier.</p>
+                <div class="demo-records" data-demo-records></div>
+                <p class="demo-note">These records and PDFs are samples for testing. They are not real certificates.</p>
             </div>
-            <div class="footer-bottom">
-                <div class="container">
-                    <p>&copy; 2026 Delta Cert. All rights reserved.</p>
-                </div>
+            <div class="sidebar-card">
+                <h2>Need help?</h2>
+                <p>If a number is not recognised, send us the certificate details and we will check our records.</p>
+                <a class="btn btn--primary" href="mailto:info@example.com?subject=Certificate%20verification%20request">Email Delta Cert</a>
             </div>
-        </footer>
+        </aside>
     </div>
-    <script src="../js/main.js"></script>
-    <script>
-        document.getElementById('verificationForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const resultBox = document.getElementById('resultBox');
-            const resultContent = document.getElementById('resultContent');
-            const certNumber = document.getElementById('certificateNumber').value;
+</section>
 
-            // Simulate verification (in real implementation, this would call an API)
-            resultBox.classList.add('show');
-            
-            if (certNumber.length > 0) {
-                resultBox.className = 'result-box show result-success';
-                resultContent.innerHTML = `
-                    <h3 style="color: #28a745; margin-bottom: 15px;"><i class="fas fa-check-circle"></i> Certificate Verified</h3>
-                    <p><strong>Certificate Number:</strong> ${certNumber}</p>
-                    <p><strong>Status:</strong> Valid</p>
-                    <p><strong>Issued Date:</strong> January 15, 2025</p>
-                    <p><strong>Expiry Date:</strong> January 15, 2028</p>
-                    <p><strong>Company:</strong> Sample Company Ltd.</p>
-                    <p><strong>Standard:</strong> ISO 1234:2015</p>
-                    <p style="margin-top: 20px; color: #666;">This certificate is valid and has been issued by Delta Cert.</p>
-                `;
-            } else {
-                resultBox.className = 'result-box show result-error';
-                resultContent.innerHTML = `
-                    <h3 style="color: #dc3545; margin-bottom: 15px;"><i class="fas fa-times-circle"></i> Certificate Not Found</h3>
-                    <p>No certificate found with the provided information. Please verify the certificate number and try again.</p>
-                `;
-            }
-        });
-    </script>
+<section class="section section--cta">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>Need a verification in writing?</h2>
+                <p>Send the certificate details to our published email address. We will confirm what can be checked and respond through official channels.</p>
+            </div>
+            <div class="cta-band__actions">
+                <a class="btn btn--ghost btn--large" href="mailto:info@example.com?subject=Certificate%20verification%20request">Email verification request</a>
+                <a class="btn btn--ghost btn--large" href="/contact/">Contact details</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    </main>
+
+<footer class="site-footer">
+    <div class="footer-main">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="/logo-320.png" width="320" height="306" alt="Delta Cert">
+                <p>Certification and related services for management systems and specialist schemes. Scope, recognition and scheme availability are confirmed in writing.</p>
+            </div>
+            <div>
+                <h2 class="footer-heading">Explore</h2>
+                <ul class="footer-links">
+                    <li><a href="/iso-standards/">Standards and schemes</a></li>
+                    <li><a href="/courses/">Training</a></li>
+                    <li><a href="/about/">About Delta Cert</a></li>
+                    <li><a href="/faq/">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="footer-heading">Actions</h2>
+                <ul class="footer-links">
+                    <li><a href="/contact/">Make an enquiry</a></li>
+                    <li><a href="/certified-company-search/">Verify a certificate</a></li>
+                    <li><a href="/certified-personal-search/">Personal verification</a></li>
+                    <li><a href="/sustainability/">Sustainability</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="footer-heading">Contact</h2>
+                <ul class="footer-contact">
+                    <li><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4.5 3.5h3l1.4 3.6-2 1.4a12 12 0 0 0 6.6 6.6l1.4-2 3.6 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 2.5 5.7a2 2 0 0 1 2-2.2Z"/></svg><span><a href="tel:+201000000001">+20 100 000 0001</a><br><a href="tel:+201000000002">+20 100 000 0002</a></span></li>
+                    <li><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="m3 5 7 5.5L17 5"/></svg><a href="mailto:info@example.com">info@example.com</a></li>
+                    <li><svg class="utility-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 18s6-5.2 6-10A6 6 0 0 0 4 8c0 4.8 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg><span>100 Example Plaza, Suite 400<br>Springfield, IL 00000, USA</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container footer-bottom__inner">
+            <p>&copy; 2026 Delta Cert. All rights reserved.</p>
+            <p>Privacy and terms are available on request: <a href="mailto:info@example.com?subject=Privacy%20and%20terms%20request">info@example.com</a></p>
+        </div>
+    </div>
+</footer>
+    <script src="/js/certificates.js" defer></script>
+    <script src="/js/verify.js" defer></script>
+    <script src="/js/main.js" defer></script>
 </body>
 </html>

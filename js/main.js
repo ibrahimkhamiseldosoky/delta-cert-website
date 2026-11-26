@@ -1,216 +1,224 @@
-// Delta Cert - Main JavaScript
+/* Delta Cert — accessible navigation and page behaviour.
+   No loaders, no injected styles, no content hidden behind observers. */
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Hide loading screen
-    const loader = document.getElementById('ct-loadding');
-    if (loader) {
-        setTimeout(() => {
-            loader.classList.add('hidden');
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 300);
-        }, 500);
+(() => {
+    "use strict";
+
+    const body = document.body;
+    const header = document.querySelector(".site-header");
+
+    /* ------------------------------------------------------------------
+       Sticky header shadow
+       ------------------------------------------------------------------ */
+    if (header) {
+        const updateHeader = () => {
+            header.classList.toggle("is-scrolled", window.scrollY > 8);
+        };
+
+        updateHeader();
+        window.addEventListener("scroll", updateHeader, { passive: true });
     }
 
-    // Mobile menu toggle
-    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-    const mainMenu = document.querySelector('.ct-main-menu');
-    const mainNavigation = document.querySelector('.ct-main-navigation');
-    let backdrop = document.querySelector('.mobile-menu-backdrop');
-    
-    // Create backdrop if it doesn't exist
-    if (!backdrop) {
-        backdrop = document.createElement('div');
-        backdrop.className = 'mobile-menu-backdrop';
-        document.body.appendChild(backdrop);
-    }
-    
-    if (mobileMenuToggle && mainMenu) {
-        mobileMenuToggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            const isActive = mainMenu.classList.contains('active');
-            mainMenu.classList.toggle('active');
-            this.classList.toggle('active');
-            backdrop.classList.toggle('active');
-            
-            // Prevent body scroll when menu is open
-            if (isActive) {
-                document.body.style.overflow = '';
-            } else {
-                document.body.style.overflow = 'hidden';
+    /* ------------------------------------------------------------------
+       Desktop standards mega-menu
+       ------------------------------------------------------------------ */
+    const megaItem = document.querySelector(".nav-item--has-mega");
+    const megaButton = megaItem ? megaItem.querySelector(".nav-toggle") : null;
+    const megaMenu = megaButton
+        ? document.getElementById(megaButton.getAttribute("aria-controls"))
+        : null;
+
+    if (megaItem && megaButton && megaMenu) {
+        const setMegaState = (open) => {
+            megaButton.setAttribute("aria-expanded", String(open));
+            megaMenu.setAttribute("aria-hidden", String(!open));
+            megaItem.classList.toggle("is-open", open);
+        };
+
+        setMegaState(false);
+
+        megaButton.addEventListener("click", () => {
+            const isOpen = megaButton.getAttribute("aria-expanded") === "true";
+            setMegaState(!isOpen);
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!megaItem.contains(event.target)) {
+                setMegaState(false);
             }
         });
 
-        // Close menu when clicking backdrop
-        backdrop.addEventListener('click', function() {
-            mainMenu.classList.remove('active');
-            mobileMenuToggle.classList.remove('active');
-            backdrop.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (mainMenu.classList.contains('active') && 
-                !mainMenu.contains(e.target) && 
-                !mobileMenuToggle.contains(e.target) &&
-                !backdrop.contains(e.target)) {
-                mainMenu.classList.remove('active');
-                mobileMenuToggle.classList.remove('active');
-                backdrop.classList.remove('active');
-                document.body.style.overflow = '';
+        megaItem.addEventListener("focusout", (event) => {
+            if (!megaItem.contains(event.relatedTarget)) {
+                setMegaState(false);
             }
         });
 
-        // Close menu when clicking a menu link
-        mainMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', function() {
-                if (window.innerWidth <= 768) {
-                    mainMenu.classList.remove('active');
-                    mobileMenuToggle.classList.remove('active');
-                    backdrop.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
+        document.addEventListener("keydown", (event) => {
+            if (event.key !== "Escape") return;
+            if (megaButton.getAttribute("aria-expanded") !== "true") return;
+
+            setMegaState(false);
+            megaButton.focus();
         });
     }
 
-    // Search overlay
-    const searchToggle = document.querySelector('.search-toggle');
-    const searchOverlay = document.querySelector('.search-overlay');
-    const searchClose = document.querySelector('.search-close');
-    const searchField = document.querySelector('.search-field');
+    /* ------------------------------------------------------------------
+       Mobile drawer
+       ------------------------------------------------------------------ */
+    const menuButton = document.querySelector(".menu-button");
+    const mobileNav = document.getElementById("mobile-nav");
+    const backdrop = document.querySelector(".menu-backdrop");
+    const closeButtons = document.querySelectorAll("[data-menu-close]");
 
-    if (searchToggle && searchOverlay) {
-        searchToggle.addEventListener('click', function() {
-            searchOverlay.classList.add('active');
-            if (searchField) {
-                setTimeout(() => searchField.focus(), 100);
-            }
-        });
-    }
+    if (!menuButton || !mobileNav || !backdrop) return;
 
-    if (searchClose && searchOverlay) {
-        searchClose.addEventListener('click', function() {
-            searchOverlay.classList.remove('active');
-        });
-    }
+    let lastFocusedElement = null;
+    let closeTimer = null;
 
-    if (searchOverlay) {
-        searchOverlay.addEventListener('click', function(e) {
-            if (e.target === searchOverlay) {
-                searchOverlay.classList.remove('active');
-            }
-        });
-    }
+    const focusableSelector = [
+        "a[href]",
+        "button:not([disabled])",
+        "summary",
+        "input:not([disabled])",
+        "select:not([disabled])",
+        "textarea:not([disabled])",
+        '[tabindex]:not([tabindex="-1"])'
+    ].join(",");
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            if (href !== '#' && href.length > 1) {
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            }
-        });
-    });
+    const getFocusable = () =>
+        Array.from(mobileNav.querySelectorAll(focusableSelector)).filter(
+            (element) => element.offsetParent !== null
+        );
 
-    // Sticky header
-    const header = document.getElementById('ct-header-wrap');
-    let lastScroll = 0;
+    const openMenu = () => {
+        if (mobileNav.classList.contains("is-open")) return;
 
-    window.addEventListener('scroll', function() {
-        const currentScroll = window.pageYOffset;
-        
-        if (header) {
-            if (currentScroll > 100) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        }
-        
-        lastScroll = currentScroll;
-    });
+        window.clearTimeout(closeTimer);
+        lastFocusedElement = document.activeElement;
 
-    // Dropdown menus for mobile
-    const menuItemsWithChildren = document.querySelectorAll('.menu-item-has-children > a');
-    
-    menuItemsWithChildren.forEach(item => {
-        item.addEventListener('click', function(e) {
-            if (window.innerWidth <= 768) {
-                e.preventDefault();
-                const parent = this.parentElement;
-                const subMenu = parent.querySelector('.sub-menu');
-                
-                if (subMenu) {
-                    parent.classList.toggle('active');
-                    subMenu.style.display = subMenu.style.display === 'block' ? 'none' : 'block';
-                }
-            }
-        });
-    });
+        mobileNav.classList.add("is-open");
+        mobileNav.setAttribute("aria-hidden", "false");
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Close menu");
 
-    // Animate on scroll
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-open"));
+
+        body.classList.add("menu-open");
+
+        const focusTarget =
+            mobileNav.querySelector(".mobile-nav__close") || getFocusable()[0];
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
     };
 
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-            }
-        });
-    }, observerOptions);
+    const closeMenu = (restoreFocus = true) => {
+        if (!mobileNav.classList.contains("is-open")) return;
 
-    // Observe service cards and feature items
-    document.querySelectorAll('.service-card, .feature-item').forEach(item => {
-        observer.observe(item);
+        mobileNav.classList.remove("is-open");
+        mobileNav.setAttribute("aria-hidden", "true");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        body.classList.remove("menu-open");
+
+        backdrop.classList.remove("is-open");
+        closeTimer = window.setTimeout(() => {
+            backdrop.hidden = true;
+        }, 230);
+
+        if (restoreFocus && lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus({ preventScroll: true });
+        }
+    };
+
+    menuButton.addEventListener("click", () => {
+        if (mobileNav.classList.contains("is-open")) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
     });
-});
 
-// Add CSS for animations
-const style = document.createElement('style');
-style.textContent = `
-    .service-card,
-    .feature-item {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.6s ease, transform 0.6s ease;
-    }
+    closeButtons.forEach((button) => {
+        button.addEventListener("click", () => closeMenu());
+    });
 
-    .service-card.animate-in,
-    .feature-item.animate-in {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    backdrop.addEventListener("click", () => closeMenu());
 
-    .ct-header-wrap.scrolled {
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    }
+    mobileNav.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (link && mobileNav.classList.contains("is-open")) {
+            closeMenu(false);
+        }
+    });
 
-    @media (max-width: 768px) {
-        .sub-menu {
-            display: none;
-            position: static;
-            opacity: 1;
-            visibility: visible;
-            transform: none;
-            box-shadow: none;
-            padding-left: 20px;
+    document.addEventListener("keydown", (event) => {
+        if (!mobileNav.classList.contains("is-open")) return;
+
+        if (event.key === "Escape") {
+            closeMenu();
+            return;
         }
 
-        .menu-item-has-children.active .sub-menu {
-            display: block;
+        if (event.key !== "Tab") return;
+
+        const focusable = getFocusable();
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
         }
-    }
-`;
-document.head.appendChild(style);
+    });
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1120) {
+            closeMenu(false);
+        }
+    });
+
+    /* ------------------------------------------------------------------
+       In-page anchors — guard against invalid selectors
+       ------------------------------------------------------------------ */
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (event) => {
+            const href = anchor.getAttribute("href");
+            if (!href || href === "#") return;
+
+            let target = null;
+            try {
+                target = document.querySelector(href);
+            } catch (error) {
+                return;
+            }
+
+            if (!target) return;
+
+            event.preventDefault();
+            const headerHeight = header ? header.offsetHeight : 0;
+            const top =
+                target.getBoundingClientRect().top +
+                window.scrollY -
+                headerHeight -
+                16;
+
+            window.scrollTo({
+                top,
+                behavior: reduceMotion.matches ? "auto" : "smooth"
+            });
+
+            if (!target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+        });
+    });
+})();
